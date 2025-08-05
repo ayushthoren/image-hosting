@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Admin - i.thoren.co</title>
+	</head>
+	<style>
+		body {
+			background-color: black;
+			color: white;
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 20px;
+		}
+		
+		.container {
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+		
+		h1 {
+			text-align: center;
+			margin-bottom: 10px;
+		}
+		
+		.description {
+			text-align: center;
+			margin-bottom: 40px;
+			color: #ccc;
+		}
+		
+		.nav-tabs {
+			display: flex;
+			justify-content: center;
+			margin-bottom: 30px;
+			border-bottom: 1px solid #333;
+		}
+		
+		.nav-tab {
+			background: none;
+			border: none;
+			color: #888;
+			padding: 15px 30px;
+			cursor: pointer;
+			font-size: 16px;
+			font-weight: bold;
+			transition: all 0.2s ease;
+			border-bottom: 3px solid transparent;
+		}
+		
+		.nav-tab:hover {
+			color: #fff;
+		}
+		
+		.nav-tab.active {
+			color: #0088FF;
+			border-bottom-color: #0088FF;
+		}
+		
+		.tab-content {
+			display: none;
+		}
+		
+		.tab-content.active {
+			display: block;
+		}
+		
+		.section {
+			background-color: #222;
+			border-radius: 12px;
+			padding: 30px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+		}
+		
+		.section-header {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			margin-bottom: 25px;
+		}
+		
+		.section-icon {
+			width: 24px;
+			height: 24px;
+			fill: currentColor;
+		}
+		
+		.section-title {
+			font-size: 24px;
+			font-weight: bold;
+			margin: 0;
+		}
+		
+		.section-subtitle {
+			color: #888;
+			margin: 5px 0 0 0;
+			font-size: 14px;
+		}
+		
+		.upload-button {
+			background: #0088FF;
+			color: white;
+			border: none;
+			padding: 15px 30px;
+			border-radius: 8px;
+			cursor: pointer;
+			font-size: 16px;
+			font-weight: bold;
+			transition: all 0.2s ease;
+			display: block;
+			margin: 0 auto;
+			min-width: 200px;
+		}
+		
+		.upload-button:hover {
+			background: #0071d4;
+			transform: translateY(-2px);
+		}
+		
+		.upload-button:disabled {
+			background: #666;
+			cursor: not-allowed;
+			transform: none;
+		}
+		
+		.preview-section {
+			display: none;
+			margin-top: 30px;
+			background-color: #333;
+			border-radius: 8px;
+			padding: 25px;
+		}
+		
+		.preview-image {
+			max-width: 100%;
+			max-height: 350px;
+			border-radius: 8px;
+			display: block;
+			margin: 0 auto 20px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+		}
+		
+		.file-info {
+			text-align: center;
+			margin-bottom: 25px;
+			color: #ccc;
+			padding: 10px;
+			background: #444;
+			border-radius: 6px;
+		}
+		
+		.form-group {
+			margin-bottom: 20px;
+		}
+		
+		.form-label {
+			display: block;
+			margin-bottom: 8px;
+			font-weight: bold;
+			color: #ccc;
+		}
+		
+		.filename-edit {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+		
+		.filename-input {
+			background: #444;
+			color: white;
+			border: 1px solid #666;
+			border-radius: 6px;
+			padding: 12px;
+			font-size: 14px;
+			flex: 1;
+			transition: border-color 0.2s ease;
+		}
+		
+		.filename-input:focus {
+			outline: none;
+			border-color: #0088FF;
+		}
+		
+		.extension-label {
+			color: #888;
+			font-size: 14px;
+			font-weight: bold;
+			padding: 12px;
+			background: #333;
+			border-radius: 6px;
+			min-width: 60px;
+			text-align: center;
+		}
+		
+		.action-buttons {
+			display: flex;
+			gap: 15px;
+			justify-content: center;
+			margin-top: 25px;
+		}
+		
+		.btn {
+			padding: 12px 24px;
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			font-size: 14px;
+			font-weight: bold;
+			transition: all 0.2s ease;
+			min-width: 120px;
+		}
+		
+		.btn-primary {
+			background: #0088FF;
+			color: white;
+		}
+		
+		.btn-primary:hover {
+			background: #0071d4;
+		}
+		
+		.btn-secondary {
+			background: #666;
+			color: white;
+		}
+		
+		.btn-secondary:hover {
+			background: #777;
+		}
+		
+		.btn-danger {
+			background: #f44336;
+			color: white;
+		}
+		
+		.btn-danger:hover {
+			background: #d32f2f;
+		}
+		
+		.btn:disabled {
+			background: #444;
+			color: #888;
+			cursor: not-allowed;
+		}
+		
+		.feedback {
+			margin-top: 20px;
+			padding: 15px;
+			border-radius: 8px;
+			text-align: center;
+			display: none;
+		}
+		
+		.feedback.success {
+			background: rgba(76, 175, 80, 0.2);
+			border: 1px solid #0088FF;
+			color: #0088FF;
+		}
+		
+		.feedback.error {
+			background: rgba(244, 67, 54, 0.2);
+			border: 1px solid #f44336;
+			color: #f44336;
+		}
+		
+		.feedback.uploading {
+			background: rgba(33, 150, 243, 0.2);
+			border: 1px solid #2196F3;
+			color: #2196F3;
+		}
+		
+		.progress-bar {
+			width: 100%;
+			height: 4px;
+			background: #444;
+			border-radius: 2px;
+			margin-top: 10px;
+			overflow: hidden;
+		}
+		
+		.progress-fill {
+			height: 100%;
+			background: #2196F3;
+			width: 0%;
+			transition: width 0.3s ease;
+		}
+		
+		.delete-warning {
+			background: rgba(244, 67, 54, 0.1);
+			border: 1px solid #f44336;
+			border-radius: 6px;
+			padding: 15px;
+			margin-bottom: 20px;
+			color: #ffcdd2;
+		}
+		
+		.delete-warning-icon {
+			width: 20px;
+			height: 20px;
+			fill: #f44336;
+			vertical-align: middle;
+			margin-right: 8px;
+		}
+		
+		@media (max-width: 768px) {
+			.nav-tabs {
+				flex-direction: column;
+			}
+			
+			.nav-tab {
+				text-align: center;
+				border-bottom: none;
+				border-right: 3px solid transparent;
+			}
+			
+			.nav-tab.active {
+				border-bottom: none;
+				border-right-color: #0088FF;
+			}
+			
+			.filename-edit {
+				flex-direction: column;
+				align-items: stretch;
+			}
+			
+			.action-buttons {
+				flex-direction: column;
+				align-items: center;
+			}
+		}
+	</style>
+	<body>
+		<div class="container">
+			<h1 id="heading">Admin Panel</h1>
+			<p class="description">Manage your image gallery - upload new images or delete existing ones</p>
+			
+			<div class="nav-tabs">
+				<button class="nav-tab active" onclick="switchTab('upload')">
+					<svg class="section-icon" style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24">
+						<path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+					</svg>
+					Upload Images
+				</button>
+				<button class="nav-tab" onclick="switchTab('delete')">
+					<svg class="section-icon" style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24">
+						<path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/>
+					</svg>
+					Delete Images
+				</button>
+			</div>
+			
+			<!-- Upload Tab -->
+			<div id="uploadTab" class="tab-content active">
+				<div class="section">
+					<div class="section-header">
+						<svg class="section-icon" viewBox="0 0 24 24">
+							<path d="M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z"/>
+						</svg>
+						<div>
+							<h2 class="section-title">Upload New Image</h2>
+							<p class="section-subtitle">Select an image file to upload to your gallery</p>
+						</div>
+					</div>
+					
+					<button class="upload-button" id="uploadBtn">
+						<svg style="width: 20px; height: 20px; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="currentColor">
+							<path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+						</svg>
+						Select Image to Upload
+					</button>
+					
+					<div class="preview-section" id="previewSection">
+						<img class="preview-image" id="previewImage" alt="Preview">
+						<div class="file-info" id="fileInfo"></div>
+						
+						<div class="form-group">
+							<label class="form-label">Filename</label>
+							<div class="filename-edit">
+								<input type="text" class="filename-input" id="filenameInput" placeholder="Enter filename">
+								<span class="extension-label" id="extensionLabel"></span>
+							</div>
+						</div>
+						
+						<div class="action-buttons">
+							<button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+							<button class="btn btn-primary" id="confirmUploadBtn">Upload Image</button>
+						</div>
+					</div>
+					
+					<div class="feedback" id="feedback">
+						<div id="feedbackText"></div>
+						<div class="progress-bar" id="progressBar" style="display: none;">
+							<div class="progress-fill" id="progressFill"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Delete Tab -->
+			<div id="deleteTab" class="tab-content">
+				<div class="section">
+					<div class="section-header">
+						<svg class="section-icon" viewBox="0 0 24 24">
+							<path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/>
+						</svg>
+						<div>
+							<h2 class="section-title">Delete Image</h2>
+							<p class="section-subtitle">Remove images from your gallery permanently</p>
+						</div>
+					</div>
+					
+					<div class="delete-warning">
+						<svg class="delete-warning-icon" viewBox="0 0 24 24">
+							<path d="M12,2L13.09,8.26L22,9L13.09,9.74L12,16L10.91,9.74L2,9L10.91,8.26L12,2Z"/>
+						</svg>
+						<strong>Warning:</strong> Deleting an image is permanent and cannot be undone. Make sure you have the correct filename.
+					</div>
+					
+					<div class="form-group">
+						<label class="form-label">Filename to Delete</label>
+						<input type="text" class="filename-input" id="deleteFilenameInput" placeholder="Enter filename to delete (e.g., image.jpg)" style="width: 100%; box-sizing: border-box;">
+					</div>
+					
+					<div class="action-buttons">
+						<button class="btn btn-danger" id="deleteBtn">
+							<svg style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;" viewBox="0 0 24 24" fill="currentColor">
+								<path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/>
+							</svg>
+							Delete Image
+						</button>
+					</div>
+					
+					<div class="feedback" id="deleteFeedback">
+						<div id="deleteFeedbackText"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+    <script>
+        let selectedFile = null;
+        let originalExtension = '';
+        
+        const uploadBtn = document.getElementById('uploadBtn');
+        const previewSection = document.getElementById('previewSection');
+        const previewImage = document.getElementById('previewImage');
+        const fileInfo = document.getElementById('fileInfo');
+        const filenameInput = document.getElementById('filenameInput');
+        const extensionLabel = document.getElementById('extensionLabel');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const confirmUploadBtn = document.getElementById('confirmUploadBtn');
+        const feedback = document.getElementById('feedback');
+        const feedbackText = document.getElementById('feedbackText');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        
+        // Delete elements
+        const deleteFilenameInput = document.getElementById('deleteFilenameInput');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const deleteFeedback = document.getElementById('deleteFeedback');
+        const deleteFeedbackText = document.getElementById('deleteFeedbackText');
+        
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+            
+            // Reset any active feedback or previews when switching tabs
+            hideFeedback();
+            hideDeleteFeedback();
+            if (tabName === 'upload') {
+                resetPreview();
+            }
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        function showFeedback(type, message, showProgress = false) {
+            feedback.className = `feedback ${type}`;
+            feedback.style.display = 'block';
+            feedbackText.textContent = message;
+            progressBar.style.display = showProgress ? 'block' : 'none';
+            if (!showProgress) {
+                progressFill.style.width = '0%';
+            }
+        }
+        
+        function hideFeedback() {
+            feedback.style.display = 'none';
+        }
+        
+        function showDeleteFeedback(type, message) {
+            deleteFeedback.className = `feedback ${type}`;
+            deleteFeedback.style.display = 'block';
+            deleteFeedbackText.textContent = message;
+        }
+        
+        function hideDeleteFeedback() {
+            deleteFeedback.style.display = 'none';
+        }
+        
+        function resetPreview() {
+            selectedFile = null;
+            originalExtension = '';
+            previewSection.style.display = 'none';
+            hideFeedback();
+            uploadBtn.disabled = false;
+        }
+        
+        uploadBtn.addEventListener('click', () => {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    selectedFile = file;
+                    
+                    // Extract filename and extension
+                    const filename = file.name;
+                    const lastDotIndex = filename.lastIndexOf('.');
+                    const nameWithoutExt = lastDotIndex > 0 ? filename.substring(0, lastDotIndex) : filename;
+                    originalExtension = lastDotIndex > 0 ? filename.substring(lastDotIndex) : '';
+                    
+                    // Show preview
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImage.src = e.target.result;
+                        previewSection.style.display = 'block';
+                        uploadBtn.disabled = true;
+                    };
+                    reader.readAsDataURL(file);
+                    
+                    // Set file info
+                    fileInfo.textContent = `${formatFileSize(file.size)} • ${file.type}`;
+                    filenameInput.value = nameWithoutExt;
+                    extensionLabel.textContent = originalExtension;
+                    
+                    hideFeedback();
+                }
+            });
+            
+            fileInput.click();
+        });
+        
+        cancelBtn.addEventListener('click', resetPreview);
+        
+        confirmUploadBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+            
+            const newFilename = filenameInput.value.trim();
+            if (!newFilename) {
+                showFeedback('error', 'Please enter a filename');
+                return;
+            }
+            
+            // Disable buttons during upload
+            confirmUploadBtn.disabled = true;
+            cancelBtn.disabled = true;
+            
+            showFeedback('uploading', 'Uploading image...', true);
+            
+            try {
+                // Create new file with updated name
+                const finalFilename = newFilename + originalExtension;
+                const renamedFile = new File([selectedFile], finalFilename, { type: selectedFile.type });
+                
+                const formData = new FormData();
+                formData.append('file', renamedFile);
+                
+                const response = await fetch('admin/upload', {
+                    method: 'PUT',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    progressFill.style.width = '100%';
+                    setTimeout(() => {
+                        showFeedback('success', `Image "${finalFilename}" uploaded successfully!`);
+                        setTimeout(resetPreview, 3000);
+                    }, 500);
+                } else {
+                    const errorText = await response.text();
+                    showFeedback('error', `Upload failed: ${response.status} ${response.statusText}${errorText ? ' - ' + errorText : ''}`);
+                }
+            } catch (error) {
+                showFeedback('error', `Upload failed: ${error.message}`);
+            } finally {
+                confirmUploadBtn.disabled = false;
+                cancelBtn.disabled = false;
+            }
+        });
+        
+        // Allow Enter key to confirm upload
+        filenameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                confirmUploadBtn.click();
+            }
+        });
+        
+        // Delete functionality
+        deleteBtn.addEventListener('click', async () => {
+            const filename = deleteFilenameInput.value.trim();
+            if (!filename) {
+                showDeleteFeedback('error', 'Please enter a filename to delete');
+                return;
+            }
+            
+            // Confirm deletion
+            if (!confirm(`Are you sure you want to delete "${filename}"? This action cannot be undone.`)) {
+                return;
+            }
+            
+            deleteBtn.disabled = true;
+            showDeleteFeedback('uploading', 'Deleting image...');
+            
+            try {
+                const response = await fetch(`admin/delete/${encodeURIComponent(filename)}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    showDeleteFeedback('success', `Image "${filename}" deleted successfully!`);
+                    deleteFilenameInput.value = '';
+                    setTimeout(hideDeleteFeedback, 3000);
+                } else {
+                    const errorText = await response.text();
+                    showDeleteFeedback('error', `Delete failed: ${response.status} ${response.statusText}${errorText ? ' - ' + errorText : ''}`);
+                }
+            } catch (error) {
+                showDeleteFeedback('error', `Delete failed: ${error.message}`);
+            } finally {
+                deleteBtn.disabled = false;
+            }
+        });
+        
+        // Allow Enter key to confirm deletion
+        deleteFilenameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                deleteBtn.click();
+            }
+        });
+    </script>
+</html>
